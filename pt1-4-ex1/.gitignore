@@ -1,0 +1,20 @@
+# Estat local de Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# Fitxers de variables amb secrets
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Claus i credencials
+*.pem
+*.ppk
+.aws/
+
+# Planificacions generades
+*.tfplan
