@@ -75,7 +75,7 @@ practiquescloud/
    | manual-c1 | `i-02e8f0f97cc69680c` | Manual Subnet C | Running |
    | manual-c2 | `i-03735640b31fbfe03` | Manual Subnet C | Running |
 
-> **Nota del laboratori:** AWS Academy Learner Lab limita el nombre d'instàncies simultànies a 9 i elimina automàticament l'excés. Per això, un cop feta la capitura, aquestes 6 instàncies manuals es van aturar/eliminar abans de desplegar la infraestructura amb Terraform.
+> **Nota del laboratori:** AWS Academy Learner Lab limita el nombre d'instàncies simultànies a 9 i elimina automàticament l'excés. Per això, un cop feta la captura, aquestes 6 instàncies manuals es van eliminar abans de desplegar la infraestructura amb Terraform.
 
 ---
 
