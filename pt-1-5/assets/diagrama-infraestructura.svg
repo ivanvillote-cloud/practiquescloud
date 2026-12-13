@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#545B64"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="720" fill="#FFFFFF"/>
+
+  <!-- Títol -->
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#16191F">pt-1-5 · Infraestructura AWS amb Terraform</text>
+  <text x="40" y="70" font-size="14" fill="#545B64">Regió us-east-1 · desplegada el 13/12/2026 · compte 807914593812</text>
+
+  <!-- Internet -->
+  <rect x="60" y="100" width="190" height="48" rx="24" fill="#E8F1FA" stroke="#2E73B8" stroke-width="1.5"/>
+  <text x="155" y="129" font-size="15" font-weight="600" fill="#1B4E7A" text-anchor="middle">Internet</text>
+
+  <!-- VPC -->
+  <rect x="40" y="180" width="760" height="510" rx="12" fill="#FCF9FF" stroke="#8C4FFF" stroke-width="2"/>
+  <text x="60" y="208" font-size="16" font-weight="700" fill="#5B2D8C">VPC pt-1-5 · 10.0.0.0/16</text>
+
+  <!-- Fletxa Internet -> IGW -->
+  <line x1="250" y1="124" x2="250" y2="180" stroke="#545B64" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- IGW -->
+  <rect x="150" y="226" width="200" height="52" rx="8" fill="#F3E9FA" stroke="#8C4FFF" stroke-width="1.5"/>
+  <text x="250" y="248" font-size="14" font-weight="600" fill="#40206B" text-anchor="middle">Internet Gateway</text>
+  <text x="250" y="266" font-size="11" fill="#545B64" text-anchor="middle">pt-1-5-igw</text>
+
+  <!-- Taula de rutes pública -->
+  <rect x="470" y="226" width="300" height="52" rx="8" fill="#FFF9E6" stroke="#FF9900" stroke-width="1.5"/>
+  <text x="620" y="248" font-size="14" font-weight="600" fill="#7A4B00" text-anchor="middle">Taula de rutes pública</text>
+  <text x="620" y="266" font-size="11" fill="#545B64" text-anchor="middle">0.0.0.0/0 → IGW · associada a les públiques</text>
+  <line x1="350" y1="252" x2="470" y2="252" stroke="#545B64" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Subxarxes públiques -->
+  <g>
+    <rect x="80" y="310" width="330" height="120" rx="8" fill="#F2F8EC" stroke="#7AA116" stroke-width="1.5"/>
+    <text x="96" y="334" font-size="13" font-weight="700" fill="#3B5410">Subxarxa pública 1 · 10.0.0.0/24</text>
+    <text x="96" y="350" font-size="11" fill="#545B64">us-east-1a · map_public_ip_on_launch = true</text>
+    <rect x="100" y="362" width="290" height="52" rx="6" fill="#FFF4E5" stroke="#FF9900" stroke-width="1.5"/>
+    <text x="245" y="384" font-size="13" font-weight="600" fill="#7A4B00" text-anchor="middle">EC2 pública 1</text>
+    <text x="245" y="401" font-size="11" fill="#545B64" text-anchor="middle">IP pública + Apache (HTTP)</text>
+  </g>
+  <g>
+    <rect x="430" y="310" width="330" height="120" rx="8" fill="#F2F8EC" stroke="#7AA116" stroke-width="1.5"/>
+    <text x="446" y="334" font-size="13" font-weight="700" fill="#3B5410">Subxarxa pública 2 · 10.0.1.0/24</text>
+    <text x="446" y="350" font-size="11" fill="#545B64">us-east-1b · map_public_ip_on_launch = true</text>
+    <rect x="450" y="362" width="290" height="52" rx="6" fill="#FFF4E5" stroke="#FF9900" stroke-width="1.5"/>
+    <text x="595" y="384" font-size="13" font-weight="600" fill="#7A4B00" text-anchor="middle">EC2 pública 2</text>
+    <text x="595" y="401" font-size="11" fill="#545B64" text-anchor="middle">IP pública + Apache (HTTP)</text>
+  </g>
+  <line x1="620" y1="278" x2="620" y2="310" stroke="#545B64" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Subxarxes privades -->
+  <g>
+    <rect x="80" y="460" width="330" height="110" rx="8" fill="#E9F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+    <text x="96" y="484" font-size="13" font-weight="700" fill="#0B4F52">Subxarxa privada 1 · 10.0.2.0/24</text>
+    <text x="96" y="500" font-size="11" fill="#545B64">us-east-1c</text>
+    <rect x="100" y="510" width="290" height="46" rx="6" fill="#FFF4E5" stroke="#FF9900" stroke-width="1.5"/>
+    <text x="245" y="530" font-size="13" font-weight="600" fill="#7A4B00" text-anchor="middle">EC2 privada 1</text>
+    <text x="245" y="546" font-size="11" fill="#545B64" text-anchor="middle">sense IP pública</text>
+  </g>
+  <g>
+    <rect x="430" y="460" width="330" height="110" rx="8" fill="#E9F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+    <text x="446" y="484" font-size="13" font-weight="700" fill="#0B4F52">Subxarxa privada 2 · 10.0.3.0/24</text>
+    <text x="446" y="500" font-size="11" fill="#545B64">us-east-1d</text>
+    <rect x="450" y="510" width="290" height="46" rx="6" fill="#FFF4E5" stroke="#FF9900" stroke-width="1.5"/>
+    <text x="595" y="530" font-size="13" font-weight="600" fill="#7A4B00" text-anchor="middle">EC2 privada 2</text>
+    <text x="595" y="546" font-size="11" fill="#545B64" text-anchor="middle">sense IP pública</text>
+  </g>
+
+  <!-- Security Group -->
+  <rect x="80" y="594" width="680" height="76" rx="8" fill="#FDEEF0" stroke="#DD344C" stroke-width="1.5"/>
+  <text x="96" y="617" font-size="13" font-weight="700" fill="#8B1B2D">Security Group pt-1-5-sg</text>
+  <text x="96" y="636" font-size="11.5" fill="#16191F">Ingress: HTTP 80 (0.0.0.0/0) · SSH 22 (var.my_ip) · ICMP -1 (10.0.0.0/16)</text>
+  <text x="96" y="653" font-size="11.5" fill="#16191F">Egress: tots els protocols (-1) cap a 0.0.0.0/0</text>
+
+  <!-- Bucket S3 -->
+  <rect x="830" y="230" width="230" height="86" rx="8" fill="#F2F8EC" stroke="#7AA116" stroke-width="1.5"/>
+  <text x="945" y="256" font-size="14" font-weight="700" fill="#3B5410" text-anchor="middle">Bucket S3 (opcional)</text>
+  <text x="945" y="276" font-size="11" fill="#545B64" text-anchor="middle">count = create_s3_bucket ? 1 : 0</text>
+  <text x="945" y="294" font-size="11" fill="#545B64" text-anchor="middle">pt-1-5-807914593812-bucket</text>
+  <line x1="800" y1="270" x2="830" y2="270" stroke="#545B64" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Terraform -->
+  <rect x="830" y="340" width="230" height="120" rx="8" fill="#F2F3F3" stroke="#545B64" stroke-width="1.5"/>
+  <text x="945" y="366" font-size="14" font-weight="700" fill="#16191F" text-anchor="middle">Terraform</text>
+  <text x="845" y="388" font-size="11" fill="#545B64">main.tf</text>
+  <text x="845" y="404" font-size="11" fill="#545B64">variables.tf · outputs.tf</text>
+  <text x="845" y="420" font-size="11" fill="#545B64">provider.tf · README.md</text>
+  <text x="845" y="442" font-size="11" fill="#545B64">tags: Project = pt-1-5</text>
+
+  <!-- Notes -->
+  <text x="830" y="500" font-size="12" font-weight="600" fill="#16191F">Requisits coberts:</text>
+  <text x="830" y="520" font-size="11" fill="#545B64">· VPC + 4 subxarxes amb count</text>
+  <text x="830" y="538" font-size="11" fill="#545B64">· IGW + taula de rutes + associació</text>
+  <text x="830" y="556" font-size="11" fill="#545B64">· SG amb 4 regles</text>
+  <text x="830" y="574" font-size="11" fill="#545B64">· 4 instàncies EC2 (públiques i privades)</text>
+  <text x="830" y="592" font-size="11" fill="#545B64">· Bucket S3 condicional</text>
+  <text x="830" y="610" font-size="11" fill="#545B64">· Outputs d'IDs i IPs</text>
+</svg>

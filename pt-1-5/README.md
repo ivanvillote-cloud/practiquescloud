@@ -52,9 +52,13 @@ practiquescloud/
 
 ## Evidències del desplegament
 
-A `assets/` hi ha les captures reals del desplegament fet a AWS Academy:
+A `assets/` hi ha el diagrama i les captures reals del desplegament fet a AWS Academy:
 
+- `diagrama-infraestructura.svg` - diagrama de la infraestructura desplegada.
 - `aws-ec2-instances.jpeg` - consola d'EC2 amb les 4 instàncies en execució.
+- `aws-route-tables.jpeg` - taules de rutes (pública amb `0.0.0.0/0` cap a l'IGW).
+- `aws-security-group.jpeg` - Security Group amb les regles.
+- `aws-internet-gateway.jpeg` - Internet Gateway associat a la VPC.
 - `http-instancia-publica.jpeg` - pàgina web servida per una instància pública.
 - `terraform-outputs.txt` - outputs reals obtinguts de `terraform apply`.
 
