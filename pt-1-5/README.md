@@ -50,6 +50,14 @@ practiquescloud/
 4. **S3**: bucket creat només si `create_s3_bucket = true` (`count = ... ? 1 : 0`).
 5. **Tags** amb `project_name` a tots els recursos.
 
+## Evidències del desplegament
+
+A `assets/` hi ha les captures reals del desplegament fet a AWS Academy:
+
+- `aws-ec2-instances.jpeg` - consola d'EC2 amb les 4 instàncies en execució.
+- `http-instancia-publica.jpeg` - pàgina web servida per una instància pública.
+- `terraform-outputs.txt` - outputs reals obtinguts de `terraform apply`.
+
 ## Passos per desplegar-ho
 
 ```bash

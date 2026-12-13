@@ -1,0 +1,30 @@
+﻿# Outputs reals del desplegament a AWS Academy (2026-12-13 19:19)
+private_instance_ids = [
+  "i-0206e7f3fc38381af",
+  "i-093b3fe6b1d2a80ce",
+]
+private_instance_private_ips = [
+  "10.0.2.93",
+  "10.0.3.32",
+]
+private_subnet_ids = [
+  "subnet-0a8bc277fe9c7ec9e",
+  "subnet-0907ed1528c224197",
+]
+public_instance_ids = [
+  "i-0e7f86848b2894039",
+  "i-070c2539c8335a520",
+]
+public_instance_private_ips = [
+  "10.0.0.220",
+  "10.0.1.149",
+]
+public_instance_public_ips = [
+  "100.61.120.78",
+  "44.211.143.218",
+]
+public_subnet_ids = [
+  "subnet-020244744600751a5",
+  "subnet-0f87d815bf7622f08",
+]
+vpc_id = "vpc-00b83f8ee002b9e80"
