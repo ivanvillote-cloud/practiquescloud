@@ -98,6 +98,9 @@ terraform destroy
 
 ## Notes
 
+- En entorns sandbox com AWS Academy, la política SCP del compte pot bloquejar
+  `s3:GetBucketObjectLockConfiguration` i fer fallar el bucket S3. En aquest cas es pot
+  desplegar la resta de la infraestructura amb `terraform apply -var 'create_s3_bucket=false'`.
 - Les subxarxes privades no tenen sortida a Internet (no hi ha NAT Gateway en aquesta pràctica).
 - Si es canvia `create_s3_bucket` a `false`, l'output `s3_bucket_name` retorna `null`
   sense produir errors.
